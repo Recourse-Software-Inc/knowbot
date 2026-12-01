@@ -2,9 +2,9 @@
 // Events come from untrusted clients: every value is normalised, and all text is
 // written with textContent / createTextNode (never innerHTML).
 
-import { simulator, simCanonical } from './sim.js';
-import { hostedApi } from '../lib/site-config.js';
-import { mountBots } from './bots.js';
+import { simulator, simCanonical } from './sim.js?v=8ce82dd';
+import { hostedApi } from '../lib/site-config.js?v=8ce82dd';
+import { mountBots } from './bots.js?v=8ce82dd';
 
 /* ------------------------------------------------------------------ utils */
 const $ = (s, r = document) => r.querySelector(s);

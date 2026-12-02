@@ -19,9 +19,9 @@
 // /files/:id/refresh, /files/refresh (server/trials.mjs "Manage files"). A launched bot's files live in the owner's
 // own KnowDrive store; when its sign-in needs reconnecting, the view says so and offers the existing reconnect step.
 // Self-contained: prefix fm-, styles in files.css (loaded on first open).
-import * as api from './api.js';
-import { getState, emit, on } from './store.js';
-import { icon, fileIcon } from './icons.js';
+import * as api from './api.js?v=cd39e2a';
+import { getState, emit, on } from './store.js?v=cd39e2a';
+import { icon, fileIcon } from './icons.js?v=cd39e2a';
 
 const SIZE_KEY = 'kb-studio-files-h';
 const FULL_KEY = 'kb-studio-files-full';
@@ -108,7 +108,7 @@ let cssReady = null;
 function ensureCss() {
   if (cssReady) return cssReady;
   if (document.querySelector('link[data-kb-files]')) return (cssReady = Promise.resolve());
-  const href = new URL('./files.css', import.meta.url);
+  const href = new URL('./files.css?v=cd39e2a', import.meta.url);
   href.search = new URL(import.meta.url).search;
   cssReady = new Promise((resolve) => {
     const link = h('link', { rel: 'stylesheet', href: href.href, 'data-kb-files': '' });

@@ -24,18 +24,18 @@
 // module (C, D, E included) is loaded from one address and shares one store instance. The lazily mounted owner modules
 // are named as whole relative-path literals (mountModules) so the stamper sees them.
 
-import * as store from './store.js';
-import * as bots from './bots.js';
-import * as api from './api.js';
-import * as motion from './motion.js';
-import * as icons from './icons.js';
-import { normalizeSurfaces, surfacesText, planTotals, money, featureLabel, SURFACE_TOOLS, PRICE_MONTH, PRICE_YEAR } from './surfaces.js';
-import { mountShapes } from './shapes.js';
-import { mountBuilderPane } from './builderpane.js';
-import { siteSettings } from './sitebrand.js';
-import { mountWidget, mountStatusCard, gaugeProps } from './kdw.js';
-import { openLeads, initStatsRoute } from './leads.js';
-import { mountFtue } from './ftue.js';
+import * as store from './store.js?v=7e32320';
+import * as bots from './bots.js?v=7e32320';
+import * as api from './api.js?v=7e32320';
+import * as motion from './motion.js?v=7e32320';
+import * as icons from './icons.js?v=7e32320';
+import { normalizeSurfaces, surfacesText, planTotals, money, featureLabel, SURFACE_TOOLS, PRICE_MONTH, PRICE_YEAR } from './surfaces.js?v=7e32320';
+import { mountShapes } from './shapes.js?v=7e32320';
+import { mountBuilderPane } from './builderpane.js?v=7e32320';
+import { siteSettings } from './sitebrand.js?v=7e32320';
+import { mountWidget, mountStatusCard, gaugeProps } from './kdw.js?v=7e32320';
+import { openLeads, initStatsRoute } from './leads.js?v=7e32320';
+import { mountFtue } from './ftue.js?v=7e32320';
 // resolved from this file, not the page: the Studio is served at the site root while its files live in studio/
 const KD_LOGO = new URL('../dashboard/logo.svg', import.meta.url).href;
 
@@ -860,7 +860,7 @@ function initFtue(fresh) {
       openStats: () => openLeads(),
       openSetup: () => openSetup({}),
       saveSurfaces: (list) => updateSpec({ surfaces: normalizeSurfaces(list) }, { by: 'user', source: 'landing', quiet: true }),
-      websiteLine: () => import('./golive.js').then((m) => m.websiteLine(ctx)),
+      websiteLine: () => import('./golive.js?v=7e32320').then((m) => m.websiteLine(ctx)),
       isLive,
       onDismiss: () => toast({ kind: 'info', text: 'Guide hidden. Bring it back any time from ⋯ → Show the guide.' }),
       // the guide is done or dismissed: the Builder's held "Keep this bot" offer comes now
@@ -2283,7 +2283,7 @@ function openFilesView(d = {}) {
   if (document.documentElement.hasAttribute('data-landing')) return;   // never over the landing
   whenReady(async () => {
     if (document.documentElement.hasAttribute('data-landing')) return;
-    try { filesMod ||= await import('./files.js'); await filesMod.openFiles(ctx, { invoker: d.invoker || document.activeElement, edit: d.edit || null }); }
+    try { filesMod ||= await import('./files.js?v=7e32320'); await filesMod.openFiles(ctx, { invoker: d.invoker || document.activeElement, edit: d.edit || null }); }
     catch (err) { console.error('[studio] files view failed to open', err); toast({ kind: 'error', text: "Couldn't open your files just now. Try again." }); }
   });
 }
@@ -5772,7 +5772,7 @@ function mountModules() {
   // perf (r3): the three modules download in parallel but mount one per frame (each mount builds a lot of DOM; two in
   // one frame made a long animation frame on a throttled CPU)
   const go = async () => {
-    const list = [['ingest', './ingest.js'], ['samplebot', './samplebot.js'], ['checkout', './checkout.js']];
+    const list = [['ingest', './ingest.js?v=7e32320'], ['samplebot', './samplebot.js?v=7e32320'], ['checkout', './checkout.js?v=7e32320']];
     const ps = list.map(([, file]) => import(file).catch((err) => err));
     for (let i = 0; i < list.length; i++) {
       const [name] = list[i];

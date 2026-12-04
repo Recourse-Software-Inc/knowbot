@@ -17,8 +17,8 @@
 //     o.section      'crm' | 'sales': scroll there once painted
 // Styles: studio/leads.css (ensureCss), and outside the Studio studio/statskit.css for the Studio classes it uses.
 // Customer-facing copy never names a provider.
-import { icon } from './icons.js';
-import { SALE_VIA_LABEL } from './salesnippets.js';
+import { icon } from './icons.js?v=64dc37f';
+import { SALE_VIA_LABEL } from './salesnippets.js?v=64dc37f';
 
 export const CHANNELS = [
   ['web', 'Website chat'], ['site', 'Homepage search'], ['sms', 'SMS'], ['whatsapp', 'WhatsApp'], ['email', 'Email'],
@@ -53,7 +53,7 @@ let cssReady = null;
 /** Loads studio/leads.css (next to this file) once. */
 export function ensureCss() {
   if (cssReady) return cssReady;
-  const href = new URL('./leads.css', import.meta.url);
+  const href = new URL('./leads.css?v=64dc37f', import.meta.url);
   href.search = new URL(import.meta.url).search;
   if (document.querySelector('link[data-kb-leads]')) return (cssReady = Promise.resolve());
   cssReady = new Promise((resolve) => {

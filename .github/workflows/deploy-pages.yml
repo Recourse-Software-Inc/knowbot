@@ -46,7 +46,7 @@ jobs:
             echo "publish=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Pages source is \"$type\", not GitHub Actions: the site was built and checked but NOT published. Pages still serves the branch as committed. Switch Settings -> Pages -> Source to \"GitHub Actions\" to publish stamped builds."
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.source.outputs.publish == 'true'
         with: { path: '${{ runner.temp }}/site' }
   deploy:

@@ -16,7 +16,7 @@ RUN --mount=type=secret,id=ca,required=false \
  && if [ -f /src/.engine-src/go.mod ]; then cd /src/attendd && go build -trimpath -ldflags='-s -w' -o /out/attendd . && echo "attendd built"; \
     else echo "no engine source: image without attendd"; fi
 
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 
 ARG LLAMA_TAG=b11450
 ARG LLAMA_SHA256=a9a5c229a56ff61be66ad5ae0ddb2051201dbc091ccda1062553fbdf1152adc1

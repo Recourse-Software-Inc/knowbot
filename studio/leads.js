@@ -22,10 +22,10 @@
 // and /insights. Days and times are the viewer's own (the browser's UTC offset is sent as `tz`).
 // The report itself is studio/statsview.js (shared with the Shopify app home); this file is the Studio's full view
 // around it: the #stats route, Back, Esc, focus and the page title. Styles in leads.css, loaded on first open.
-import * as api from './api.js';
-import { getState } from './store.js';
-import { crmSection } from './crm.js';
-import { createStatsView, ensureCss, CHANNEL_LABEL, RANGES, OUTCOMES } from './statsview.js';
+import * as api from './api.js?v=d61b21a';
+import { getState } from './store.js?v=d61b21a';
+import { crmSection } from './crm.js?v=d61b21a';
+import { createStatsView, ensureCss, CHANNEL_LABEL, RANGES, OUTCOMES } from './statsview.js?v=d61b21a';
 
 const ROUTE = '#stats';
 

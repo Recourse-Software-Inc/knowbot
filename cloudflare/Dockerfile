@@ -5,7 +5,7 @@
 # attendd: built only when the engine source was fetched into .engine-src (scripts/fetch-engine.sh; git-ignored, never
 # committed). Without it this stage leaves an empty /out and the image runs without attendd (the old evidence path).
 # "COPY attendd/ENGINE_SHA .engine-sr[c]" tolerates a missing .engine-src (a glob that matches nothing is skipped).
-FROM golang:1.26-bookworm AS attendd
+FROM golang:1.27-bookworm AS attendd
 ENV GOTOOLCHAIN=auto CGO_ENABLED=0
 WORKDIR /src
 COPY attendd/ENGINE_SHA .engine-sr[c] /src/.engine-src/

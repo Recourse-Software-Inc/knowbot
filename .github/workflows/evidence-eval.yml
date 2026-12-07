@@ -52,7 +52,7 @@ jobs:
         with: { node-version: 22 }
       - name: Install
         run: npm ci --no-audit --no-fund
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with: { go-version: '1.26', cache-dependency-path: attendd/go.sum }
       - name: Fetch the evidence engine source (never committed, never uploaded)
         env:

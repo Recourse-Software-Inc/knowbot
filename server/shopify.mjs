@@ -108,6 +108,35 @@ export class ShopifyError extends Error {
 }
 const fail = (status, code, message, extra, headers) => { throw new ShopifyError(status, code, message, extra, headers); };
 
+/** What the app home shows when KnowBot's own storage (KnowDrive) refuses or fails: our problem, not the store's. */
+export const STORAGE_MESSAGE = "KnowBot can't reach its storage right now, so your store's settings didn't load. This is on our side, not your store's. Try again in a few minutes. If it keeps happening, contact support and we'll fix it.";
+/**
+ * The shop records live in KnowDrive (server/trials.mjs shopState). A failure there (the server's key refused, KnowDrive
+ * down) used to surface as a bare 500 and "Couldn't load your store", which pointed at the merchant's store. Each
+ * get/put/del/list goes through here instead: the log line names the shop, the operation and, for a 401/403, the key
+ * to check; the request answers 503 storage_unavailable with STORAGE_MESSAGE.
+ */
+export function guardStore(store, what, log = () => {}) {
+  if (!store) return store;
+  const out = Object.create(store);
+  for (const op of ['get', 'put', 'del', 'list']) {
+    if (typeof store[op] !== 'function') continue;
+    const fn = store[op].bind(store);
+    out[op] = async (...a) => {
+      try { return await fn(...a); } catch (e) {
+        if (e instanceof ShopifyError) throw e;
+        const msg = String(e?.message || e);
+        const http = e?.upstreamStatus || Number(/\bHTTP (\d{3})\b/.exec(msg)?.[1]) || null;
+        const keyRefused = http === 401 || http === 403;
+        const shop = typeof a[0] === 'string' ? a[0] : a[0]?.shop || 'all shops';
+        log(`[shopify] ${shop}: KnowDrive ${keyRefused ? `refused the server's key (HTTP ${http})` : `failed (${msg.slice(0, 160)})`} on ${op} of the ${what}${keyRefused ? '. Check KNOWDRIVE_API_KEY.' : ''}`);
+        fail(503, 'storage_unavailable', STORAGE_MESSAGE);
+      }
+    };
+  }
+  return out;
+}
+
 /** KnowBot's public support and privacy pages (knowbot/support/, knowbot/privacy/ on the site). */
 export const SUPPORT_URL = 'https://knowbot.knowdrive.ai/support/';
 export const PRIVACY_URL = 'https://knowbot.knowdrive.ai/privacy/';
@@ -308,7 +337,9 @@ export function planStateOf(sub, { nowMs = Date.now(), source = 'partner', meter
 export function createShopify({ env = {}, log = () => {}, now = () => Date.now(), secret = 'knowbot-local-dev', state, questionsState = null, questionsOpts = {}, bots, fetch: fetchImpl = globalThis.fetch,
   storefrontUrl = (host) => `https://${host}`, sleep = (ms, signal) => new Promise((resolve) => { const t = setTimeout(resolve, ms); signal?.addEventListener?.('abort', () => { clearTimeout(t); resolve(); }, { once: true }); }) } = {}) {
   const cfg = shopifyConfigOf(env);
-  const adminUrl = (shop, p) => `${cfg.adminBase ? `${cfg.adminBase}/${shop}` : `https://${shop}`}${p}`;
+  state = guardStore(state, 'shop record', log);
+  questionsState = guardStore(questionsState, 'questions check', log);
+  const adminUrl =(shop, p) => `${cfg.adminBase ? `${cfg.adminBase}/${shop}` : `https://${shop}`}${p}`;
 
   // ---- per-shop lock (a refresh and an app open never race)
   const locks = new Map();

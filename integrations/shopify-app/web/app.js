@@ -1361,8 +1361,16 @@ async function load() {
     say('');
     render(st);
   } catch (e) {
+    if (e.code === 'storage_unavailable') { say(e.message, true); retryLoad(); return; }
     say(e.code === 'invalid_session' ? 'Your session ended. Reload the page.' : "Couldn't load your store. Reload the page to try again.", true);
   }
+}
+// KnowBot's storage refused or failed (server/shopify.mjs guardStore): one "Try again" under the message, no full reload
+function retryLoad() {
+  if ($('kb-retry')) return;
+  const b = el('button', { type: 'button', class: 'kb-btn', id: 'kb-retry', text: 'Try again' });
+  b.addEventListener('click', async () => { b.remove(); say('Loading your store…'); await load(); });
+  $('kb-msg').after(b);
 }
 $('kb-build-go').addEventListener('click', async (ev) => {
   const btn = ev.currentTarget;
